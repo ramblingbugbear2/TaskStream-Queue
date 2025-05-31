@@ -1,12 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8"/>
+  <title>Live Job Logs</title>
+  <link rel="stylesheet" href="/node_modules/xterm/css/xterm.css"/>
+  <style>
+    body { background:#111;color:#eee;font-family:Arial,Helvetica,sans-serif;text-align:center }
+    #term { width:90vw;height:70vh;margin:15px auto;border:1px solid #444 }
+    button,input { margin:4px;padding:6px }
+  </style>
 </head>
 <body>
-    <h1>Realtime-log Project: Phase 1</h1>
-    <p>If you see this, static hosting works.</p>
+  <h1>Queue-Term Live Logs</h1>
+  <button id="startBtn">Start New Job</button>
+  <input id="jobInput" placeholder="Job ID to watch"/>
+  <button id="watchBtn">Watch Logs</button>
+  <div id="term"></div>
+
+  <script src="/node_modules/xterm/lib/xterm.js"></script>
+  <script src="/node_modules/xterm-addon-fit/lib/xterm-addon-fit.js"></script>
+  <script src="client.js"></script>
 </body>
 </html>
