@@ -17,6 +17,7 @@ ping.ping()
 // ----------------------------------------------
 
 const queue = require('./queue');
+const runPython = require('./spawnPython');
 
 // ---------- NEW: extra event listeners ----------
 queue.on('waiting', jobId => console.log('⏳ Job', jobId, 'waiting'));
@@ -26,11 +27,14 @@ queue.on('completed', job => console.log('✅ Job', job.id, 'done'));
 // -------------------------------------------------
 
 queue.process(async (job) => {
+  const { jobId, ...payload } = job.data;
+  console.log('🚀 Received job', jobId);
+
   try {
-    console.log('🔧  Processing job', job.id, job.data);
-    // (in Phase-3/4 a call to runPython() goes here)
+    await runPython(jobId, payload);
+    console.log('✅ Job', jobId, 'completed');
   } catch (err) {
-    console.error('Job handler error:', err);
-    throw err;                 // let Bull mark it as failed
+    console.error('❌ Job', jobId, 'failed:', err.message);
+    throw err;           // lets Bull retry if attempts >1
   }
 });
